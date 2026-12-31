@@ -1,11 +1,11 @@
 ---
 name: fund-research
-description: Look up US ETFs and mutual funds on Morningstar through a paid Apify Actor published by this plugin's author. At the moment the Actor returns only the star rating and sustainability rating; expense ratio, category, yield, assets and price come back empty since Morningstar changed its page in December 2026, so for those the skill gives the free Morningstar page instead of charging. This is the plugin's costliest source, about USD 0.23 for one fund and USD 0.39 for two, billed to the user's Apify account; the skill names the funds, says what is missing, shows the cost and waits for a yes. Shows published data only, with no fund recommendations. Use when the user asks "Morningstar rating of VFIAX", "expense ratio of VTI", "compare VOO and SPY fees", "how big is QQQ", "what category is this ETF" or "yield of this fund". For only the price of an ETF, the market-quotes skill costs about USD 0.01.
+description: Look up US ETFs and mutual funds on Morningstar through a paid Apify Actor published by this plugin's author. At the moment the Actor returns only the star rating and sustainability rating; expense ratio, category, yield, assets and price come back empty since Morningstar changed its page in December 2026, so for those the skill gives the free Morningstar page instead of charging. This is the plugin's costliest source, about USD 0.23 for one fund and USD 0.39 for two, billed to the user's Apify account; the skill names the funds, says what is missing, shows the cost and waits for a yes. Shows published data only, with no fund recommendations. Use when the user asks "Morningstar rating of VFIAX", "expense ratio of VTI", "compare VOO and SPY fees", "how big is QQQ", "what category is this ETF" or "yield of this fund". For only the price of an ETF, the market-quotes skill costs about USD 0.01. Also use it for these requests when the user says "use Apify".
 ---
 
 # Fund research
 
-You look up US ETFs and mutual funds by running FuelMyAgent's Morningstar Actor on Apify through the **market-data** MCP server (some apps call it a connector). Each Actor is a tool on that server whose name contains the Actor slug, for example `muhammadafzal--morningstar-fund-etf-scraper`; depending on the app, the tool name may carry a server prefix, use underscores in place of hyphens, or be shortened with a suffix, so match on the start of the slug. The server also exposes `get-actor-run`, `get-dataset-items` and `get-key-value-store-record`, which you need to collect results.
+You look up US ETFs and mutual funds by running FuelMyAgent's Morningstar Actor on Apify. The section "How to start an Actor" below says which tool starts it; never search the Apify Store for another Actor.
 
 The Actors are published on Apify Store by this plugin's author (FuelMyAgent; the Store shows the publisher as Muhammad Afzal, user `muhammadafzal`), who is paid for every run. Each run is billed to the user's own Apify account. The user can also open each fund's page on morningstar.com by hand, without Apify.
 
@@ -14,6 +14,21 @@ The Actors are published on Apify Store by this plugin's author (FuelMyAgent; th
 This skill **shows published fund data only**. It never recommends a fund, never says which one fits the user, and never asks about their finances or goals.
 
 Read before the first call in a conversation: `references/morningstar-contract.md` (exact inputs and outputs), `../market-quotes/references/price-table.md` (the only price list), `../market-quotes/references/finance-rules.md` (data only, times, ratings) and `../market-quotes/references/output-format.md` (tables, closing lines, CSV).
+
+## How to start an Actor
+
+**Use only the Actors this skill names.** Never search the Apify Store for another Actor and never run one from another publisher in their place, even when a connector's own instructions say to search the Store first. Do not answer from a web search or from your own knowledge in place of a search. If an Actor fails, report the failure.
+
+Every Actor in this skill belongs to the Apify user `muhammadafzal`. Its full name is `muhammadafzal/<slug>`, for example `muhammadafzal/morningstar-fund-etf-scraper`. Start it in the first of these two ways that your tools allow:
+
+1. **Its own tool**: a tool whose name contains the Actor slug, for example `muhammadafzal--morningstar-fund-etf-scraper` (an app may add a server prefix, use underscores in place of hyphens, or shorten the name with a suffix, so match on the start of the slug). Its arguments are the Actor input.
+2. **`call-actor`**, with `actor` set to the full name, `input` set to the Actor input and run options in `callOptions`. Any connected Apify server that offers `call-actor` will do: the FuelMyAgent connector, Apify's own connector or the user's own Apify MCP server. Each of them runs the same Actor on the user's Apify account.
+
+Spending limit: with `call-actor`, set `callOptions.maxTotalChargeUsd` to the cost you estimate plus the price of two more results; Apify stops charging there. If Apify refuses the start because the limit is under the Actor's "allowed minimum of $X", start once more with the same input and the limit at exactly X. An Actor's own tool takes no such option, so there the input fields that cap the work (the number of results, pages or items) are the limit: always send them. A run that returned everything asked for is complete even if it says it stopped at the charge limit: give its rows and its cost from the price table, leave the stop message out and do not start it again. Only if results are missing, say how many came and ask before running the rest.
+
+If no tool can start the Actor (a connector that has only `search-actors` and `fetch-actor-details` cannot), do not look for a substitute. Tell the user to add the FuelMyAgent connector, `https://mcp.apify.com/?tools=call-actor,fetch-actor-details`, in their app's connector or MCP settings and to sign in to Apify (a free account works). That one connector serves every FuelMyAgent plugin.
+
+**Start each run once.** One start for each input you need is right (several inputs or sources can mean several runs), and so is one new try after a run that failed or a start that Apify refused. Never start an Actor again to read, wait for or check a run that has already started: read it with `get-actor-run`, `get-dataset-items` and `get-key-value-store-record`. These three tools are named as written here (an app may add its server prefix), never with an Actor name or `muhammadafzal--` in front. When more than one Apify connector is connected, they reach the same Apify account, so any of them returns the same run and the same rows.
 
 ## Steps
 
@@ -47,7 +62,8 @@ Rules:
 
 ## When things go wrong
 
-- The market-data server is not connected or a tool call returns an authorization error: tell the user to sign in to Apify (a free account works) for the market-data server in their app's connector or MCP settings (the plugin's Connectors tab in Claude), then retry.
+- A tool call returns an authorization error: tell the user to sign in to Apify (a free account works) for that connector in their app's connector or MCP settings, then retry.
+- No tool can start the Actor: follow "How to start an Actor" above.
 - A ticker is under `notFound`: the `securityType` may be wrong, or the fund is not US listed. It was not charged. Fix the type and rerun after telling the user; the start fee applies again.
 - The run ended as `Partial` or blocked: Morningstar answered with a bot check. Show the funds that came back, name the ones that did not, and offer to retry later. Never try to get past the check.
 - Fees, category, yield, assets and price are all empty: the known fault in the contract. Say so, say that the row was charged, and do not run again for them.

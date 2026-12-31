@@ -1,9 +1,9 @@
 # Generated copy of the Claude plugin file; edit the original in commands/ or agents/ and regenerate.
 interface:
   display_name: "Fund Research"
-  short_description: "ETF and mutual fund fees and ratings"
+  short_description: "ETF and mutual fund ratings"
   brand_color: "#0E7490"
-  default_prompt: "Use $fund-research to compare the expense ratios of VTI and VOO."
+  default_prompt: "Use $fund-research to look up the Morningstar ratings of VTI and VOO."
 
 dependencies:
   tools:
