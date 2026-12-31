@@ -1,0 +1,14 @@
+# Changelog
+
+## 1.0.0 (2026-12-31)
+
+- First release under FuelMyAgent, wrapping 9 Apify Actors through Apify's hosted MCP server (`market-data`).
+- Quotes, price history and ticker search from Yahoo Finance for stocks, ETFs, indices and crypto, and Phemex spot and perpetual tickers with funding rates and open interest.
+- US economic series from FRED, and yearly country figures with projections marked from the IMF World Economic Outlook.
+- US ETF and mutual fund ratings from Morningstar. It is the costliest source, about USD 0.23 for one fund, and the skill says so before each run. Known problem: expense ratio, category, yield, assets and price come back empty since Morningstar changed its page in December 2026, so the skill links the free page for those.
+- Institutional holdings from SEC Form 13F filings, with a check that the table is complete and a comparison of two quarters by shares.
+- Market news from Seeking Alpha (by ticker), MarketWatch's public feeds and TradingView ideas, reported as their authors' views with links.
+- Six skills (market-quotes, economic-data, fund-research, institutional-holdings, market-news, finance-cost-estimate), six commands (quote, economy, fund-check, holdings, market-news-brief, market-brief) and the market-brief-writer agent.
+- Data only: no investment advice, no buy, sell or hold calls, no price targets, no trading and no account connections. Every quote shows its own time, currency and fetch time, and that it may be delayed.
+- Every paid skill names the Actor as the plugin author's paid Actor, shows the estimate and waits for a yes before the first paid run in a conversation.
+- Actor inputs, outputs, prices and READMEs were read from the public Apify API on 2026-12-31. No Actor was run through the plugin before release, and installs were not tried in any app.

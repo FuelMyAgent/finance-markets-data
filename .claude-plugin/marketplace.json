@@ -1,0 +1,28 @@
+{
+  "name": "fuelmyagent-finance",
+  "owner": {
+    "name": "FuelMyAgent",
+    "email": "info@fuelmyagent.com"
+  },
+  "description": "FuelMyAgent plugins for Claude: finance and markets data.",
+  "plugins": [
+    {
+      "name": "finance-markets-data",
+      "source": "./",
+      "description": "Finance & Markets Data: look up stock, ETF, index and crypto quotes and price history, FRED and IMF economic figures, Morningstar fund fees and ratings, SEC 13F holdings, and market headlines, articles and trader ideas inside Claude. Every figure shows its source and date. Data only, with no investment advice and no trading. Pay per result on Apify.",
+      "category": "productivity",
+      "tags": [
+        "stock quotes",
+        "price history",
+        "crypto prices",
+        "economic data",
+        "fred",
+        "imf",
+        "etf",
+        "mutual funds",
+        "13f holdings",
+        "market news"
+      ]
+    }
+  ]
+}
