@@ -11,8 +11,7 @@ Which Actor answers which question. Paths in this file are relative to the `mark
 | Funding rate, mark price or open interest | `phemex-crypto-tickers-scraper` with `marketType: "perpetual"` | `market-quotes` |
 | US GDP, inflation, jobs, interest or mortgage rates by date | `fred-economic-data-scraper` | `economic-data` |
 | Growth, inflation, debt or unemployment by country and year, with projections | `imf-world-economic-outlook-scraper` | `economic-data` |
-| A US fund's or ETF's star or sustainability rating | `morningstar-fund-etf-scraper` | `fund-research` |
-| A US fund's or ETF's expense ratio, category, yield or assets | none at the moment: the Morningstar Actor returns these empty | `fund-research`, which links the free page |
+| A US fund's or ETF's category, star or sustainability rating, expense ratio, yield or assets | `morningstar-fund-etf-scraper` | `fund-research` |
 | What an institutional manager reported holding | `sec-13f-holdings-scraper` | `institutional-holdings` |
 | Articles about a ticker or theme | `seeking-alpha-articles-scraper` | `market-news` |
 | Market headlines | `marketwatch-scraper` | `market-news` |
@@ -20,7 +19,7 @@ Which Actor answers which question. Paths in this file are relative to the `mark
 
 ## Choosing between two sources
 
-- **An ETF's price**: Yahoo Finance, about USD 0.01. Use Morningstar only for its ratings; fees, category, yield and assets are currently empty. It costs about USD 0.23 for one fund.
+- **An ETF's price**: Yahoo Finance, about USD 0.01. Use Morningstar for its ratings, fees, category, yield and assets, about USD 0.02 for one fund.
 - **Crypto**: Yahoo Finance (`BTC-USD`) for a US dollar price or a price history. Phemex for bid and ask, 24-hour change, turnover and perpetuals. Phemex has no price history.
 - **US economy**: FRED for monthly, weekly or daily values. IMF for one figure a year, for comparing countries, or for projections.
 - **News on one ticker**: Seeking Alpha has ticker feeds. MarketWatch feeds cannot be searched by ticker.

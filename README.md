@@ -1,6 +1,6 @@
 # Finance & Markets Data: Quotes, Economy, Funds and 13F Holdings
 
-Look up market and economic data from your AI agent. Ask for a stock, ETF, index or crypto price and get it with its own time, currency and 52-week range. Pull price history for a chart or a spreadsheet, check US inflation, unemployment and interest rates, compare countries with IMF figures and projections, look up fund ratings, see what a large manager reported in its 13F filing, and read recent headlines and published ideas in one short brief. The plugin covers **Yahoo Finance**, **Phemex**, **FRED**, the **IMF World Economic Outlook**, **Morningstar**, **SEC Form 13F** filings, **Seeking Alpha**, **MarketWatch** and **TradingView** ideas.
+Look up market and economic data from your AI agent. Ask for a stock, ETF, index or crypto price and get it with its own time, currency and 52-week range. Pull price history for a chart or a spreadsheet, check US inflation, unemployment and interest rates, compare countries with IMF figures and projections, look up the fees, yield and ratings of a fund, see what a large manager reported in its 13F filing, and read recent headlines and published ideas in one short brief. The plugin covers **Yahoo Finance**, **Phemex**, **FRED**, the **IMF World Economic Outlook**, **Morningstar**, **SEC Form 13F** filings, **Seeking Alpha**, **MarketWatch** and **TradingView** ideas.
 
 It works in Claude (chat, Cowork and Claude Code) and is packaged as a native plugin for OpenAI Codex, Gemini CLI, GitHub Copilot, Grok, Cursor, Hermes Agent and OpenCode, with the skills usable in many more agents (see [Other AI agents](#other-ai-agents-codex-gemini-cli-copilot-and-more)). There are no developer accounts or data API keys to set up. Lookups run as pay-per-result Apify Actors on your own Apify account, and you only pay for results that come back plus a start fee per run.
 
@@ -24,7 +24,7 @@ For a personal decision, talk to a licensed adviser.
 - "Bitcoin price" / "Which Phemex USDT markets moved most today?" / "BTC and ETH funding rates."
 - "What is US inflation over the last 12 months?" / "Latest unemployment rate and fed funds rate."
 - "Compare IMF growth forecasts for the US, China, India and Germany."
-- "What are the Morningstar star ratings of VTI and VOO?" (about USD 0.39)
+- "Compare the expense ratio, yield and Morningstar rating of VTI and VOO." (about USD 0.02)
 - "What did Berkshire Hathaway report in its newest 13F?" / "What changed since the quarter before?"
 - "What are people writing about Nvidia on Seeking Alpha?" / "Today's MarketWatch top stories."
 - "Build a market brief for AAPL, MSFT, NVDA, AMZN and GOOGL."
@@ -40,7 +40,7 @@ Every source below is an Apify Actor published by FuelMyAgent under the `muhamma
 | Crypto bid, ask, 24-hour change, turnover, funding rate, open interest | Phemex | `phemex-crypto-tickers-scraper` | `market-quotes` |
 | US GDP, prices, jobs, interest and mortgage rates by series ID | FRED, Federal Reserve Bank of St. Louis | `fred-economic-data-scraper` | `economic-data` |
 | Growth, inflation, debt, unemployment and current account by country and year, with projections | IMF World Economic Outlook | `imf-world-economic-outlook-scraper` | `economic-data` |
-| Star and sustainability ratings of US ETFs and mutual funds ([fees, yield and assets are currently empty](#known-problem-with-morningstar)) | Morningstar | `morningstar-fund-etf-scraper` | `fund-research` |
+| Category, star rating, expense ratio, yield, assets and price of US ETFs and mutual funds | Morningstar | `morningstar-fund-etf-scraper` | `fund-research` |
 | Reported holdings of institutional managers | SEC EDGAR, Form 13F | `sec-13f-holdings-scraper` | `institutional-holdings` |
 | Articles by ticker, with public summary points | Seeking Alpha | `seeking-alpha-articles-scraper` | `market-news` |
 | Market headlines from the public news feeds | MarketWatch | `marketwatch-scraper` | `market-news` |
@@ -202,9 +202,9 @@ https://mcp.apify.com/?tools=muhammadafzal/yahoo-finance,muhammadafzal/phemex-cr
 
 ## Pricing
 
-The plugin itself is free. Each result is billed by Apify on your account at the Actor's pay-per-event price, plus a start fee per run. Prices below are the Apify Store prices on the FREE tier as of 2026-12-31. Paid Apify plans pay the same or less: on GOLD and above, about 20 percent less per result for most Actors and about 34 percent less for FRED. A lookup that finds nothing normally charges only the start fee.
+The plugin itself is free. Each result is billed by Apify on your account at the Actor's pay-per-event price, plus a start fee per run. Prices below are the Apify Store prices on the FREE tier as of 2027-01-02. Paid Apify plans pay the same or less: on GOLD and above, about 20 percent less per result for most Actors and about 34 percent less for FRED. A lookup that finds nothing normally charges only the start fee.
 
-**Morningstar is the costliest source: one fund is about USD 0.23, two about USD 0.39 and three about USD 0.55.** For only an ETF's price, the agent uses Yahoo Finance instead, about USD 0.01.
+**MarketWatch is the costliest source per result, about USD 0.026 a story.** For only an ETF's price, the agent uses Yahoo Finance, about USD 0.01, not Morningstar.
 
 | Source | Actor | Per result | Per run start | Example |
 |---|---|---|---|---|
@@ -212,15 +212,11 @@ The plugin itself is free. Each result is billed by Apify on your account at the
 | Phemex | `phemex-crypto-tickers-scraper` | USD 0.002001 | USD 0.006251 | 2 tickers: about USD 0.01 |
 | FRED | `fred-economic-data-scraper` | USD 0.00669 | USD 0.005 | 4 series, 2 values each: about USD 0.06 |
 | IMF World Economic Outlook | `imf-world-economic-outlook-scraper` | USD 0.002001 | USD 0.006251 | 32 figures: about USD 0.07 |
-| **Morningstar** | `morningstar-fund-etf-scraper` | **USD 0.159589** | **USD 0.071019** | **1 fund: about USD 0.23** |
+| Morningstar | `morningstar-fund-etf-scraper` | USD 0.006 | USD 0.0125 | 1 fund: about USD 0.02 |
 | SEC Form 13F | `sec-13f-holdings-scraper` | USD 0.005001 | USD 0.006251 | 90 holdings: at most about USD 0.46 |
 | Seeking Alpha | `seeking-alpha-articles-scraper` | USD 0.004001 | USD 0.006251 | 10 articles: about USD 0.05 |
 | MarketWatch | `marketwatch-scraper` | USD 0.025646 | USD 0.006251 | 5 stories: about USD 0.13 |
 | TradingView ideas | `tradingview-ideas-scraper` | USD 0.002493 | USD 0.006251 | 20 ideas: about USD 0.06 |
-
-### Known problem with Morningstar
-
-Morningstar changed its quote page in December 2026, and the Actor does not read the new layout yet. A lookup returns the fund's name, star rating and sustainability rating, but no expense ratio, category, yield, assets or price, and it is charged in full. The plugin therefore does not run it for those fields; it says so and links the fund's free Morningstar page.
 
 A market brief for 5 tickers (quotes, five US economic series, headlines and articles) costs about USD 0.35. Before the first paid run in a conversation, and again before anything estimated above USD 0.50, the agent tells you the estimate and waits for your yes. Ask "what will this cost" to get an estimate without running anything.
 
@@ -244,7 +240,7 @@ A market brief for 5 tickers (quotes, five US economic series, headlines and art
 
 **Are the quotes real time?** Not guaranteed. A Yahoo Finance quote is the latest price Yahoo shows when the run happens, with any delay Yahoo applies for that exchange. The agent shows the price's own time.
 
-**Why does a fund lookup cost more than a quote?** The Morningstar Actor charges about USD 0.16 a fund and USD 0.07 a run. Name the funds you need and ask for them together.
+**Why does a fund lookup cost more than a quote?** The Morningstar Actor has a higher start fee: USD 0.0125 a run, plus USD 0.006 a fund. One fund is about USD 0.02, one quote about USD 0.01. Name the funds you need and ask for them together, so the start fee is paid once.
 
 **Does a 13F show what a fund owns today?** No. It shows certain positions at a quarter end, reported weeks later.
 
@@ -260,7 +256,7 @@ A market brief for 5 tickers (quotes, five US economic series, headlines and art
 
 - **market-quotes**: latest prices, price history, ticker search and Phemex crypto tickers.
 - **economic-data**: US series from FRED and yearly country figures from the IMF, with units, dates and sources.
-- **fund-research**: Morningstar ratings for named US ETFs and mutual funds, and a link to the free page for fees, yield and assets.
+- **fund-research**: Morningstar category, star rating, expense ratio, yield, assets and price for named US ETFs and mutual funds.
 - **institutional-holdings**: a manager's reported 13F holdings, and what changed between two quarters.
 - **market-news**: Seeking Alpha articles by ticker, MarketWatch headlines and TradingView ideas.
 - **finance-cost-estimate**: the Apify cost of any of the above before running it.
@@ -273,4 +269,4 @@ Codex and Hermes Agent load the skills and the market-data server only; there, a
 
 Source: https://github.com/FuelMyAgent/finance-markets-data. Changes in each version: [CHANGELOG.md](CHANGELOG.md). Issues and feature requests: https://github.com/FuelMyAgent/finance-markets-data/issues. The Actors are published on Apify Store under the `muhammadafzal` account.
 
-**Last verified, 2026-12-31.** Every Actor's input schema, output fields, price and README were read that day from the public Apify API. Each Actor was also run once with the inputs this plugin documents, for one row, through Apify's MCP server; all nine answered. Morningstar returned ratings only (see [Known problem with Morningstar](#known-problem-with-morningstar)). Installing the plugin was not tried in any app. Known gaps: Yahoo Finance rows carry no fetch time, and whether price bars are adjusted for splits or dividends is not documented; the unit of Phemex open interest and its funding interval are not documented; how Seeking Alpha rows are split between several feeds is not documented; and TradingView symbol pages also list ideas on other symbols, which the plugin leaves out. The plugin passes the plugin validators of Claude Code 2.1.358 and Hermes Agent.
+**Last verified, 2026-12-31.** Every Actor's input schema, output fields, price and README were read that day from the public Apify API. Each Actor was also run once with the inputs this plugin documents, for one row, through Apify's MCP server; all nine answered. Morningstar returned ratings only, because its page had changed. The Actor was repaired on 2027-01-02: its runs that day for SPY, VTI, VOO, BND and VFIAX returned category, star rating, price, expense ratio, yield and assets. Every price was read again the same day, and only Morningstar's had changed. Installing the plugin was not tried in any app. Known gaps: Yahoo Finance rows carry no fetch time, and whether price bars are adjusted for splits or dividends is not documented; the unit of Phemex open interest and its funding interval are not documented; how Seeking Alpha rows are split between several feeds is not documented; and TradingView symbol pages also list ideas on other symbols, which the plugin leaves out. The plugin passes the plugin validators of Claude Code 2.1.358 and Hermes Agent.

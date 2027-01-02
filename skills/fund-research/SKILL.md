@@ -1,6 +1,6 @@
 ---
 name: fund-research
-description: Look up US ETFs and mutual funds on Morningstar through a paid Apify Actor published by this plugin's author. At the moment the Actor returns only the star rating and sustainability rating; expense ratio, category, yield, assets and price come back empty since Morningstar changed its page in December 2026, so for those the skill gives the free Morningstar page instead of charging. This is the plugin's costliest source, about USD 0.23 for one fund and USD 0.39 for two, billed to the user's Apify account; the skill names the funds, says what is missing, shows the cost and waits for a yes. Shows published data only, with no fund recommendations. Use when the user asks "Morningstar rating of VFIAX", "expense ratio of VTI", "compare VOO and SPY fees", "how big is QQQ", "what category is this ETF" or "yield of this fund". For only the price of an ETF, the market-quotes skill costs about USD 0.01. Also use it for these requests when the user says "use Apify".
+description: Look up US ETFs and mutual funds on Morningstar by ticker and get category, star rating, sustainability rating, expense ratio, 12-month yield, total assets, price or NAV and one-day return, through a paid Apify Actor published by this plugin's author. One fund costs about USD 0.02 and ten about USD 0.07, billed to the user's Apify account; the skill names the funds, shows the cost and waits for a yes. Shows published data only, with no fund recommendations. Use when the user asks "Morningstar rating of VFIAX", "expense ratio of VTI", "compare VOO and SPY fees", "how big is QQQ", "what category is this ETF" or "yield of this fund". For only the price of an ETF, the market-quotes skill costs about USD 0.01. Also use it for these requests when the user says "use Apify".
 ---
 
 # Fund research
@@ -9,7 +9,7 @@ You look up US ETFs and mutual funds by running FuelMyAgent's Morningstar Actor 
 
 The Actors are published on Apify Store by this plugin's author (FuelMyAgent; the Store shows the publisher as Muhammad Afzal, user `muhammadafzal`), who is paid for every run. Each run is billed to the user's own Apify account. The user can also open each fund's page on morningstar.com by hand, without Apify.
 
-**Cost warning: one fund costs about USD 0.23, two about USD 0.39, three about USD 0.55 and ten about USD 1.67.** Say the price before every run. When the user wants only an ETF's price, offer the `market-quotes` skill, about USD 0.01.
+**Cost: one fund is about USD 0.02, three about USD 0.03 and ten about USD 0.07.** Say the price before every run. When the user wants only an ETF's price, offer the `market-quotes` skill, about USD 0.01.
 
 This skill **shows published fund data only**. It never recommends a fund, never says which one fits the user, and never asks about their finances or goals.
 
@@ -34,13 +34,13 @@ If no tool can start the Actor (a connector that has only `search-actors` and `f
 
 1. **Pin down the funds**: tickers, and whether each is an ETF or a mutual fund. If the user gives only a name, ask for the ticker, or offer a Yahoo Finance search with the `market-quotes` skill (about USD 0.02). Never run a broad request such as "the best tech ETFs": ask for named funds.
 
-2. **Check that Morningstar can answer.** Read "Known fault" in the contract first. While it stands, the Actor returns the star and sustainability ratings only. For an expense ratio, category, yield, assets or price, do not run it: say that this source does not return the field at the moment, and link the fund's free Morningstar page. It also has no holdings, no returns beyond one day and no analyst reports. Say so before the run when the user wants one of those.
+2. **Check that Morningstar can answer.** The quote page has no holdings, no returns beyond one day and no analyst reports. Say so before the run when the user wants one of those.
 
 3. **Build the input** from `references/morningstar-contract.md`: `identifiers` (or a quote page the user pasted), `securityType`, and `maxResults` equal to the number of funds. ETFs and mutual funds by ticker are two runs. Never send an empty input, a search page or a fund-family page.
 
-4. **Estimate the cost** with `../market-quotes/references/price-table.md`: USD 0.071019 per run plus USD 0.159589 per fund. Put all funds of one kind in one run, so the start fee is paid once.
+4. **Estimate the cost** with `../market-quotes/references/price-table.md`: USD 0.0125 per run plus USD 0.006 per fund. Put all funds of one kind in one run, so the start fee is paid once.
 
-5. **Ask before the first paid run.** Before the first run in a conversation, however small, tell the user in one short message which Actors you will run, that they are paid Actors published by this plugin's author on Apify and billed to their Apify account, and the estimate, for example: "This runs a paid Actor published by this plugin's author on Apify (Morningstar): about USD 0.39 for VTI and VOO, billed to your Apify account. At the moment it returns the star and sustainability ratings but no fees, yield or assets. Go ahead?" Wait for a yes. A request for data ("what is VTI rated") is not a yes. If the user declines, do not run anything, and mention they can open the fund's page on morningstar.com by hand. After a yes, ask again before any run estimated above USD 0.50 and before anything above an amount the user approved. Three funds already pass USD 0.50, so name the total clearly.
+5. **Ask before the first paid run.** Before the first run in a conversation, however small, tell the user in one short message which Actors you will run, that they are paid Actors published by this plugin's author on Apify and billed to their Apify account, and the estimate, for example: "This runs a paid Actor published by this plugin's author on Apify (Morningstar): about USD 0.02 for VTI and VOO, billed to your Apify account. Go ahead?" Wait for a yes. A request for data ("what is VTI rated") is not a yes. If the user declines, do not run anything, and mention they can open the fund's page on morningstar.com by hand. After a yes, ask again before any run estimated above USD 0.50 and before anything above an amount the user approved.
 
 6. **Run, wait and fetch.** Call the tool with the input from the contract; never add fields it does not list. A response with status `RUNNING` or `READY` is not a result: call `get-actor-run` with the `runId` and `waitSecs: 45` until the status is `SUCCEEDED`, `FAILED`, `ABORTED` or `TIMED-OUT` (up to 10 times). Then call `get-dataset-items` with the run's `datasetId` and `limit` equal to the cap, and read the `SUMMARY` record and **the run's status message before you say "no results"**. A run can succeed with no rows because the source refused it. Report that as a check that was not done, not as an empty answer.
 
@@ -66,6 +66,6 @@ Rules:
 - No tool can start the Actor: follow "How to start an Actor" above.
 - A ticker is under `notFound`: the `securityType` may be wrong, or the fund is not US listed. It was not charged. Fix the type and rerun after telling the user; the start fee applies again.
 - The run ended as `Partial` or blocked: Morningstar answered with a bot check. Show the funds that came back, name the ones that did not, and offer to retry later. Never try to get past the check.
-- Fees, category, yield, assets and price are all empty: the known fault in the contract. Say so, say that the row was charged, and do not run again for them.
+- A field the user asked for is empty: say that this source did not return it, and link the fund's free Morningstar page. Do not run again for it. A star rating is empty for funds that Morningstar does not rate.
 - A fund the user did not name appears: say so, and leave it out.
 - The run ended `FAILED`, `ABORTED` or `TIMED-OUT` with no rows: usually only the start fee was charged. Say what the status message says and offer to retry later.

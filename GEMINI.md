@@ -4,7 +4,7 @@ This extension looks up market and economic data with FuelMyAgent's Actors on Ap
 
 - `market-quotes`: latest prices, price history, ticker search and Phemex crypto tickers.
 - `economic-data`: FRED series for the US and IMF figures by country and year.
-- `fund-research`: Morningstar star and sustainability ratings for US ETFs and mutual funds (about USD 0.23 for one fund). Fees, category, yield and assets are currently not returned; the skill links the free page instead.
+- `fund-research`: Morningstar category, star rating, expense ratio, yield, assets and price for US ETFs and mutual funds (about USD 0.02 for one fund).
 - `institutional-holdings`: what a manager reported in a 13F filing, and what changed between two quarters.
 - `market-news`: Seeking Alpha articles by ticker, MarketWatch headlines and TradingView ideas.
 - `finance-cost-estimate`: the Apify cost of any of the above before running it.

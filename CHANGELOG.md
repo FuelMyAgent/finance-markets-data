@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.0.2 (2027-01-02)
+
+- Morningstar costs less on Apify since 2027-01-02: USD 0.006 per fund and USD 0.0125 per run, not USD 0.16 and USD 0.071. One fund is now about USD 0.02 instead of USD 0.23, and ten are about USD 0.07 instead of USD 1.67. The README, the price table, the skills and the commands use the new prices and no longer call it the costliest source; that is MarketWatch.
+- The known problem with Morningstar is solved. The Actor reads Morningstar's new ETF pages again since 2027-01-02 (mutual funds were not affected): category, expense ratio, yield, assets, price and the one-day return are back, and a page without any fund figure is not charged. The skill runs it again for those fields. The ISIN is no longer on the page and stays empty.
+- Every other price was read again on Apify on 2027-01-02 and has not changed.
+
 ## 1.0.1 (2026-12-31)
 
 - Works with one shared Apify connector. In the Claude app (chat and Cowork) you add the FuelMyAgent connector once, `https://mcp.apify.com/?tools=call-actor,fetch-actor-details`, and sign in to Apify. That one connector serves every FuelMyAgent plugin. The README's set-up step says how. In Claude Code and the other apps nothing changes: the plugin brings its Apify server as before.
